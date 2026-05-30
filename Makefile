@@ -15,7 +15,7 @@ LDFLAGS = -m elf_i386 -T linker.ld
 
 # Source files
 ASM_SRC = boot.asm
-C_SRC = kernel.c graphics.c keyboard.c mouse.c gfs.c util.c
+C_SRC = kernel.c util.c
 
 # Object files
 ASM_OBJ = $(ASM_SRC:.asm=.o)
@@ -52,7 +52,7 @@ $(ISO): $(KERNEL) grub.cfg
 
 # Run in QEMU with kernel directly
 run-kernel: $(KERNEL)
-	qemu-system-x86_64 -kernel $(KERNEL) -vga std -m 2G
+	qemu-system-x86_64 -kernel $(KERNEL) -display sdl -m 2G
 
 # Run in QEMU with ISO
 run: $(ISO)
